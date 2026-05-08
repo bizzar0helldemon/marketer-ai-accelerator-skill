@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python (in case we add scripts later)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (in case we add scripts later)
+node_modules/
+
+# Runtime outputs — kept out of the repo except the worked example.
+# The .gitkeep files preserve the directories.
+workflows/*
+!workflows/.gitkeep
+generated-skills/*
+!generated-skills/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+
+# But DO commit examples/ — the worked example ships with the repo.
+# (No exclusion needed — examples/ is a separate path.)

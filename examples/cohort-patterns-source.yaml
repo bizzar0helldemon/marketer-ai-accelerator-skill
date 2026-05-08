@@ -1,0 +1,130 @@
+# Sample cohort fixture for the maturity-checkpoint primitive's cohort-pattern
+# aggregation step. Each entry is a hand-built marketer profile representing what
+# a real cohort would look like a few months into the embed.
+#
+# This file exists so reviewers can see the cohort-pattern aggregation working
+# end-to-end without a live cohort. v2 of the primitive will replace this with
+# discovery from a live marketers/ directory or a Linear-backed registry.
+#
+# Schema (lean v1):
+#   cohort:
+#     - marketer: <stable-id>
+#       team: <human team name>
+#       tier: awareness | first-win | regular-integration | full-transformation | self-sufficiency
+#       workflows_captured: list of {name, primary_seam, frequency}
+#       skills_generated: list of {name, tier_when_generated, seams_addressed}
+#       notes: optional free-text from the coach
+#
+# All marketers below are fictional. Resemblance to real Stripe staff is incidental.
+
+cohort:
+  - marketer: devon
+    team: Content Marketing
+    tier: awareness
+    workflows_captured: []
+    skills_generated: []
+    notes: >
+      Joined the cohort in week 4. Has not yet completed a workflow capture session.
+      Current focus: blog content cadence + monthly developer changelog.
+
+  - marketer: maya
+    team: Product Marketing
+    tier: first-win
+    workflows_captured:
+      - name: launch-announcement
+        primary_seam: repeated_input_collection
+        frequency: weekly
+    skills_generated:
+      - name: maya-launch-announcement-draft
+        tier_when_generated: first-win
+        seams_addressed: [repeated_input_collection]
+    notes: >
+      Just shipped first skill. Has not yet run it independently.
+      Watch for the third independent run before scaffolding regular-integration tier.
+
+  - marketer: sam
+    team: Growth Marketing
+    tier: regular-integration
+    workflows_captured:
+      - name: weekly-experiment-recap
+        primary_seam: judgment_light_formatting
+        frequency: weekly
+      - name: customer-quote-pull
+        primary_seam: repeated_input_collection
+        frequency: weekly
+      - name: monthly-cohort-analysis
+        primary_seam: multi_tool_context_switching
+        frequency: monthly
+    skills_generated:
+      - name: sam-experiment-recap-template
+        tier_when_generated: regular-integration
+        seams_addressed: [judgment_light_formatting, multi_tool_context_switching]
+      - name: sam-customer-quote-puller
+        tier_when_generated: regular-integration
+        seams_addressed: [repeated_input_collection]
+      - name: sam-cohort-analysis-draft
+        tier_when_generated: first-win
+        seams_addressed: [multi_tool_context_switching]
+    notes: >
+      Highest-output marketer in the cohort. Quote-puller skill is a candidate for
+      shared extraction — Maya, Riley, and Sam all flagged customer-quote-pulling.
+
+  - marketer: riley
+    team: Brand Marketing
+    tier: regular-integration
+    workflows_captured:
+      - name: weekly-social-roundup
+        primary_seam: judgment_light_formatting
+        frequency: weekly
+      - name: campaign-quote-curation
+        primary_seam: repeated_input_collection
+        frequency: biweekly
+    skills_generated:
+      - name: riley-social-roundup-template
+        tier_when_generated: regular-integration
+        seams_addressed: [judgment_light_formatting]
+      - name: riley-quote-curator
+        tier_when_generated: regular-integration
+        seams_addressed: [repeated_input_collection]
+    notes: >
+      Voice anchors are the strongest in the cohort — Riley's brand-voice
+      examples are detailed and consistent. Good candidate to share voice-anchor
+      methodology with Maya at her next regular-integration scaffold.
+
+  - marketer: jordan
+    team: Lifecycle Marketing
+    tier: full-transformation
+    workflows_captured:
+      - name: weekly-onboarding-email-cadence
+        primary_seam: judgment_light_formatting
+        frequency: weekly
+      - name: drip-campaign-personalization
+        primary_seam: repeated_input_collection
+        frequency: weekly
+      - name: cross-segment-test-design
+        primary_seam: multi_tool_context_switching
+        frequency: biweekly
+      - name: quarterly-narrative-arc-planning
+        primary_seam: multi_tool_context_switching
+        frequency: monthly
+    skills_generated:
+      - name: jordan-onboarding-cadence-pipeline
+        tier_when_generated: full-transformation
+        seams_addressed: [judgment_light_formatting, repeated_input_collection, multi_tool_context_switching]
+      - name: jordan-drip-personalizer
+        tier_when_generated: regular-integration
+        seams_addressed: [repeated_input_collection, judgment_light_formatting]
+      - name: jordan-test-design-pipeline
+        tier_when_generated: full-transformation
+        seams_addressed: [judgment_light_formatting, repeated_input_collection, multi_tool_context_switching]
+      - name: jordan-narrative-arc-planner
+        tier_when_generated: regular-integration
+        seams_addressed: [multi_tool_context_switching, judgment_light_formatting]
+      - name: jordan-segment-explorer
+        tier_when_generated: full-transformation
+        seams_addressed: [repeated_input_collection, multi_tool_context_switching]
+    notes: >
+      Has self-modified onboarding-cadence-pipeline twice (added a section for
+      reactivation campaigns). AI-mediated work is now Jordan's default mode —
+      confirmed in last 1:1. Ready to peer-mentor an awareness-tier marketer.
+      Recommended pairing: Devon.
